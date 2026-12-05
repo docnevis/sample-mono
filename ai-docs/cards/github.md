@@ -1,7 +1,7 @@
 ---
 module: .github/
 files: 2
-source: d0b638c9ca3f42f1
+source: e2a8a61082ddbc16
 generated_by: DocNevis (claude-haiku-5-5)
 ---
 
@@ -14,12 +14,12 @@ Defines the GitHub Actions workflow that runs docnevis on this repository, plus 
 ## Key files
 
 - `.github/dependabot.yml`: weekly Dependabot check for `github-actions` updates.
-- `.github/workflows/docs.yml`: Triggers on pull_request and push to main, sets permissions and concurrency, checks out the repo with full history, and runs docnevis/docnevis@v0.1.1 with mode and fail-on chosen by event type.
+- `.github/workflows/docs.yml`: Triggers on pull_request and push to main, sets permissions and concurrency, checks out the repo with full history, and runs docnevis/docnevis@v0.1.2 with mode and fail-on chosen by event type.
 
 ## Public surface
 
 - Workflow name `Docs` (job `docnevis`), triggered by pull_request and push to branches main
-- Action `docnevis/docnevis@v0.1.1` invoked with env ANTHROPIC_API_KEY from secrets and inputs `mode` and `fail-on`
+- Action `docnevis/docnevis@v0.1.2` invoked with env ANTHROPIC_API_KEY from secrets and inputs `mode` and `fail-on`
 - Workflow file is marked as added by `docnevis init`
 
 ## How it works
@@ -30,7 +30,7 @@ The workflow runs on ubuntu-latest. It checks out the repository with fetch-dept
 
 - Both files are added by `docnevis init`; edits may be overwritten when it is regenerated.
 - Mode and fail-on are chosen by expression on github.event_name; changing one without the other changes whether PRs fail or pushes stay green.
-- `actions/checkout@v7` is not pinned to a full version or SHA, and `docnevis/docnevis@v0.1.1` is an exact tag but still not a SHA; Dependabot will open pull requests when either has a new release.
+- `actions/checkout@v7` is not pinned to a full version or SHA, and `docnevis/docnevis@v0.1.2` is an exact tag but still not a SHA; Dependabot will open pull requests when either has a new release.
 - fetch-depth: 0 is required for the base comparison on pull requests; a shallow checkout breaks it.
 - Permissions grant contents: write and pull-requests: write, needed for pushing branches and opening PRs on push events.
 - The job needs the ANTHROPIC_API_KEY repository secret; without it the action cannot run its AI steps.
