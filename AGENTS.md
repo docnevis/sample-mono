@@ -6,13 +6,13 @@ the text outside them freely.
 
 ## Overview
 
-<!-- docnevis:begin id=agents-overview source=e31050ce44e20dc9 -->
+<!-- docnevis:begin id=agents-overview source=7d23c1993ba7c77c -->
 pinboard is a small kanban board written in TypeScript. It is one npm workspace with three packages: `packages/core` (the core library), `packages/cli` (a command line tool with commands such as `add`, `list`, `move`, `done`, `rm` and `stats`) and `packages/server` (an Express HTTP server with routes such as `GET /cards`, `POST /cards` and `POST /cards/:id/move`). Boards have the columns `todo`, `doing` and `done`, and cards have the priorities `low`, `normal`, `high` and `urgent`. Configuration comes from the environment variables `PINBOARD_FILE`, `PINBOARD_PORT`, `PINBOARD_HOST` and `PINBOARD_LOG`. The project needs Node.js >=22.
 <!-- docnevis:end -->
 
 ## Commands
 
-<!-- docnevis:begin id=agents-commands source=e31050ce44e20dc9 -->
+<!-- docnevis:begin id=agents-commands source=7d23c1993ba7c77c -->
 - `npm install`: Install dependencies
 - `npm run build`: Build all workspaces
 - `npm test`: Run tests in all workspaces
