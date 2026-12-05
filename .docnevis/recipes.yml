@@ -1,0 +1,108 @@
+# DocNevis recipes: search rules written by AI and accepted only after they
+# reproduced the AI's verified facts exactly.
+# Re-learn with `docnevis recipes learn`.
+version: 1
+recipes:
+- fact_type: api_route
+  glob: packages/server/src/app.ts
+  pattern: ^\s*app\.(?P<method>get|post|put|patch|delete)\(\s*["'`](?P<path>/[^"'`]*)["'`]
+  exclude: {}
+  name_format: '{method|upper} {path}'
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 8
+    date: '2026-12-02'
+- fact_type: cli_command
+  glob: packages/cli/src/commands.ts
+  pattern: '^[ ]{2}(?P<name>[\w-]+): \{[ \t]*\n[ \t]+usage: "(?P<usage>[^"\n]*)",[ \t]*\n[ \t]+summary: "(?P<summary>[^"\n]*)"'
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 6
+    date: '2026-12-02'
+- fact_type: cli_option
+  glob: packages/cli/src/main.ts
+  pattern: ^\s*"\s+(?:(?P<short>-[A-Za-z]),\s+)?(?P<name>--[a-z][\w-]*)\b
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 6
+    date: '2026-12-02'
+- fact_type: env_var
+  glob: packages/*/src/**/*.ts
+  pattern: \benv\.(?P<name>[A-Z][A-Z0-9_]*)\b
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 3
+    date: '2026-12-02'
+- fact_type: board_limit
+  glob: packages/*/src/*.ts
+  pattern: ^export const (?P<name>[A-Z][A-Z0-9_]*)(?::[^=\n]*)? = (?:"(?P<value>[^"\n]*)"|\{ ?(?P<value>[^}\n]*?) ?\}|(?P<value>[^;\n{"]+));
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 3
+    date: '2026-12-02'
+- fact_type: board_value
+  glob: packages/core/src/types.ts
+  pattern: (?:^export type \w+ = |\G \| )"(?P<name>[^"]+)"
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 6
+    date: '2026-12-02'
+- fact_type: board_value
+  glob: packages/core/src/board.ts
+  pattern: '(?:^(?:export )?const [A-Z_]+: readonly \w+\[\] = \[|\G, )"(?P<name>[^"]+)"'
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 6
+    date: '2026-12-02'
+- fact_type: board_value
+  glob: packages/core/src/board.ts
+  pattern: '(?:^export const [A-Z_]+: Readonly<Record<\w+, \w+>> = \{ |\G, )(?P<name>\w+): [^,}\n]*'
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 6
+    date: '2026-12-02'
+- fact_type: api_error
+  glob: packages/core/src/errors.ts
+  pattern: ^export class (?P<name>\w+) extends PinboardError \{(?:(?!^\})[\s\S])*?\bsuper\([^;]*?,\s*(?P<status>\d{3})\s*\)
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 3
+    date: '2026-12-02'
+- fact_type: npm_script
+  glob: package.json
+  pattern: (?<="scripts"\s*:\s*\{[^{}]*)^\s*"(?P<name>[^"\n]+)"\s*:\s*"(?P<command>[^"\n]*)"
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 16
+    date: '2026-12-02'
+- fact_type: npm_script
+  glob: packages/*/package.json
+  pattern: (?<="scripts"\s*:\s*\{[^{}]*)^\s*"(?P<name>[^"\n]+)"\s*:\s*"(?P<command>[^"\n]*)"
+  exclude: {}
+  written_by: claude-opus-5-5
+  verified:
+    commit: c33b0a919d3d27a421ca3e91e60b67b161e053f1
+    facts: 16
+    date: '2026-12-02'
+no_facts:
+  cli_option:
+  - packages/cli/src/commands.ts

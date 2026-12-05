@@ -1,0 +1,252 @@
+{
+ "version": 2,
+ "read_with": "claude-haiku-5-5",
+ "files": [
+  {"file": "packages/cli/src/main.ts", "type": "cli_option#fields", "key": "3d54b51fa620097e", "facts": [
+   {"name": "-column", "fields": {"description": "Selects the column to list: todo, doing or done.", "short": "-c", "value": "<column>"}},
+   {"name": "-file", "fields": {"description": "Sets the board file to use instead of the default from PINBOARD_FILE or pinboard.json.", "short": "-f", "value": "<path>"}},
+   {"name": "-help", "fields": {"description": "Prints the help text.", "short": "-h", "value": "none"}},
+   {"name": "-json", "fields": {"description": "Prints JSON output instead of text.", "short": "none", "value": "none"}},
+   {"name": "-priority", "fields": {"description": "Sets the priority: low, normal, high or urgent.", "short": "-p", "value": "<p>"}},
+   {"name": "-tag", "fields": {"description": "Gives a tag; repeat the option to add several tags.", "short": "-t", "value": "<tag>"}}
+  ]},
+  {"file": "packages/core/src/board.ts", "type": "board_limit#fields", "key": "f5664d8654e8e6ea", "facts": [
+   {"name": "maxtitlelength", "fields": {"description": "Limits the longest allowed card title to 120 characters."}},
+   {"name": "wiplimits", "fields": {"description": "Caps how many cards each column can hold at once; doing allows 3 and todo and done have no limit."}}
+  ]},
+  {"file": "packages/core/src/board.ts", "type": "board_value#fields", "key": "f8f4f2374ef861dc", "facts": [
+   {"name": "doing", "fields": {"kind": "column"}},
+   {"name": "done", "fields": {"kind": "column"}},
+   {"name": "high", "fields": {"kind": "priority"}},
+   {"name": "low", "fields": {"kind": "priority"}},
+   {"name": "normal", "fields": {"kind": "priority"}},
+   {"name": "todo", "fields": {"kind": "column"}},
+   {"name": "urgent", "fields": {"kind": "priority"}}
+  ]},
+  {"file": "packages/core/src/errors.ts", "type": "api_error#fields", "key": "3b051a06592470ff", "facts": [
+   {"name": "cardnotfounderror", "fields": {"description": "Raised when no card has the given id, mapping to HTTP status 404."}},
+   {"name": "invalidmoveerror", "fields": {"description": "Raised when the board does not allow a move, such as moving a card into a full column, mapping to HTTP status 409."}},
+   {"name": "validationerror", "fields": {"description": "Raised when a field of a request is not valid, mapping to HTTP status 422; the field name is recorded on the error."}}
+  ]},
+  {"file": "packages/core/src/storage.ts", "type": "env_var#fields", "key": "41707427c246b6c8", "facts": [
+   {"name": "pinboardfile", "fields": {"default": "pinboard.json", "description": "Sets the path of the file where the board is stored; the trimmed value is used, and pinboard.json in the working directory is used when it is not set.", "used_by": "core"}}
+  ]},
+  {"file": "packages/core/src/types.ts", "type": "board_value#fields", "key": "a41fccd361c8a1b7", "facts": [
+   {"name": "doing", "fields": {"kind": "column"}},
+   {"name": "done", "fields": {"kind": "column"}},
+   {"name": "high", "fields": {"kind": "priority"}},
+   {"name": "low", "fields": {"kind": "priority"}},
+   {"name": "normal", "fields": {"kind": "priority"}},
+   {"name": "todo", "fields": {"kind": "column"}},
+   {"name": "urgent", "fields": {"kind": "priority"}}
+  ]},
+  {"file": "packages/server/src/app.ts", "type": "api_route#fields", "key": "98dcac61c4c50e40", "facts": [
+   {"name": "deletecardsid", "fields": {"description": "Removes the card with the given id, saves the board, and returns status 204 with no body."}},
+   {"name": "getcards", "fields": {"description": "Lists cards on the board, optionally filtered by column and tag."}},
+   {"name": "getcardsid", "fields": {"description": "Returns the card with the given id."}},
+   {"name": "gethealth", "fields": {"description": "Reports that the server is up by returning a status of ok."}},
+   {"name": "getstats", "fields": {"description": "Returns summary statistics for the board."}},
+   {"name": "gettags", "fields": {"description": "Returns the count of cards for each tag on the board."}},
+   {"name": "patchcardsid", "fields": {"description": "Updates the card with the given id using the request body, saves the board, and returns the updated card."}},
+   {"name": "postcards", "fields": {"description": "Adds a new card to the board, saves the board, and returns the created card with status 201."}},
+   {"name": "postcardsidmove", "fields": {"description": "Moves the card with the given id to the column named in the request body, saves the board, and returns the card."}}
+  ]},
+  {"file": "packages/server/src/app.ts", "type": "board_limit#fields", "key": "edf06c70746f5cfe", "facts": [
+   {"name": "maxbody", "fields": {"description": "Sets the largest request body, 32kb, that the API will read before rejecting it."}}
+  ]},
+  {"file": "packages/server/src/config.ts", "type": "env_var#fields", "key": "8ea0e012186123d8", "facts": [
+   {"name": "pinboardhost", "fields": {"default": "127.0.0.1", "description": "Host address the server binds to.", "used_by": "server"}},
+   {"name": "pinboardlog", "fields": {"default": "false", "description": "Enables one log line per request when set to 1 or true.", "used_by": "server"}},
+   {"name": "pinboardport", "fields": {"default": "4000", "description": "Port number the server listens on; must be an integer from 1 to 65535.", "used_by": "server"}}
+  ]}
+ ],
+ "values": [
+  {"type": "api_error", "name": "CardNotFoundError", "window": "9c397206038e1c4e", "fields": {"description": "Raised when no card has the given id, mapping to HTTP status 404."}},
+  {"type": "api_error", "name": "InvalidMoveError", "window": "50c7c61e9c27922c", "fields": {"description": "Raised when the board does not allow a move, such as moving a card into a full column, mapping to HTTP status 409."}},
+  {"type": "api_error", "name": "ValidationError", "window": "63d8067ac5de4f11", "fields": {"description": "Raised when a field of a request is not valid, mapping to HTTP status 422; the field name is recorded on the error."}},
+  {"type": "api_route", "name": "DELETE /cards/:id", "window": "86296b40d42c9987", "fields": {"description": "Removes the card with the given id, saves the board, and returns 204 with no body."}},
+  {"type": "api_route", "name": "GET /cards", "window": "30bf833d6bc592ba", "fields": {"description": "Lists cards, optionally filtered by column and tag query parameters."}},
+  {"type": "api_route", "name": "GET /cards/:id", "window": "735b3215e5eb210d", "fields": {"description": "Returns the card with the given id."}},
+  {"type": "api_route", "name": "GET /health", "window": "6b39068d194982c4", "fields": {"description": "Returns a status of ok to show the server is running."}},
+  {"type": "api_route", "name": "GET /stats", "window": "216f557e4a25c226", "fields": {"description": "Returns statistics about the board."}},
+  {"type": "api_route", "name": "GET /tags", "window": "0391cdb7d0b34164", "fields": {"description": "Returns the count of cards for each tag on the board."}},
+  {"type": "api_route", "name": "PATCH /cards/:id", "window": "04bbb9618aeaf14b", "fields": {"description": "Updates the card with the given id using the request body, saves the board, and returns the updated card."}},
+  {"type": "api_route", "name": "POST /cards", "window": "80b71f5542ba094a", "fields": {"description": "Adds a new card from the request body, saves the board, and returns it with 201 status and a location header."}},
+  {"type": "api_route", "name": "POST /cards/:id/move", "window": "d4927b2c31691985", "fields": {"description": "Moves the card with the given id to the column in the request body, saves the board, and returns the card."}},
+  {"type": "board_limit", "name": "MAX_BODY", "window": "a8866a5f7e370be0", "fields": {"description": "Largest request body the API reads, set to 32kb."}},
+  {"type": "board_limit", "name": "MAX_TITLE_LENGTH", "window": "0f1740ab72645c43", "fields": {"description": "Restricts the length of a card title to at most 120 characters."}},
+  {"type": "board_limit", "name": "WIP_LIMITS", "window": "e6053ad41053c8c5", "fields": {"description": "Caps how many cards each column can hold at once; todo and done have no limit, while doing allows at most 3 cards."}},
+  {"type": "board_value", "name": "doing", "window": "b9b34b00f2fcfb78", "fields": {"kind": "column"}},
+  {"type": "board_value", "name": "done", "window": "83b819bad245bcb3", "fields": {"kind": "column"}},
+  {"type": "board_value", "name": "high", "window": "8897a09b4ddec840", "fields": {"kind": "priority"}},
+  {"type": "board_value", "name": "low", "window": "2b8c30f6fb09059a", "fields": {"kind": "priority"}},
+  {"type": "board_value", "name": "normal", "window": "984665cc6353d37c", "fields": {"kind": "priority"}},
+  {"type": "board_value", "name": "todo", "window": "1642a624365ab192", "fields": {"kind": "column"}},
+  {"type": "board_value", "name": "urgent", "window": "e3f1644fc73b8512", "fields": {"kind": "priority"}},
+  {"type": "cli_option", "name": "--column", "window": "70d30f85ab25273b", "fields": {"description": "Selects the column to filter by: todo, doing or done (list).", "value": "column (string)"}},
+  {"type": "cli_option", "name": "--file", "window": "42ee1696dd284371", "fields": {"description": "Sets the board file to use instead of PINBOARD_FILE or pinboard.json.", "value": "path (string)"}},
+  {"type": "cli_option", "name": "--help", "window": "6f7bad15105de873", "fields": {"description": "Prints the help text.", "value": ""}},
+  {"type": "cli_option", "name": "--json", "window": "97bea6b7677e50a3", "fields": {"description": "Prints JSON instead of text.", "short": "none", "value": ""}},
+  {"type": "cli_option", "name": "--priority", "window": "a5558af4939a1301", "fields": {"description": "Sets the priority: low, normal, high or urgent.", "value": "<p>"}},
+  {"type": "cli_option", "name": "--tag", "window": "3a8c4720456d43b2", "fields": {"description": "Adds a tag; repeat it to add several (add, list).", "value": "tag (string, repeatable)"}},
+  {"type": "env_var", "name": "PINBOARD_FILE", "window": "45ceb2caae30be88", "fields": {"default": "pinboard.json", "description": "Sets the path of the file where the board is stored; the trimmed value is used, and pinboard.json in the working directory is used when it is not set.", "used_by": "core"}},
+  {"type": "env_var", "name": "PINBOARD_HOST", "window": "a48cf050f4991719", "fields": {"default": "127.0.0.1", "description": "Host address the server binds to.", "used_by": "server"}},
+  {"type": "env_var", "name": "PINBOARD_LOG", "window": "6b2db79340b8ca18", "fields": {"default": "false", "description": "Enables one log line per request when set to 1 or true.", "used_by": "server"}},
+  {"type": "env_var", "name": "PINBOARD_PORT", "window": "e11f2db6c948496f", "fields": {"default": "4000", "description": "Sets the port the server listens on; must be an integer from 1 to 65535.", "used_by": "server"}}
+ ],
+ "docs": [
+  {"doc": "docs/board.md", "type": "board_limit", "key": "dff007f53d995d89", "lines": [
+   {"line": 21, "names": ["MAX_TITLE_LENGTH"], "quote": "After that, the title can be at most `MAX_TITLE_LENGTH` (120) characters."},
+   {"line": 28, "names": ["WIP_LIMITS"], "quote": "`WIP_LIMITS` sets how many cards each column can hold."},
+   {"line": 51, "names": ["MAX_BODY"], "quote": "| `MAX_BODY` | 32kb | Largest request body the API reads, set to 32kb. |"},
+   {"line": 52, "names": ["MAX_TITLE_LENGTH"], "quote": "| `MAX_TITLE_LENGTH` | 120 | Restricts the length of a card title to at most 120 characters. |"},
+   {"line": 53, "names": ["WIP_LIMITS"], "quote": "| `WIP_LIMITS` | todo: Infinity, doing: 3, done: Infinity | Caps how many cards each column can hold at once; todo and done have no limit, while doing allows at most 3 cards. |"}
+  ]},
+  {"doc": "docs/board.md", "type": "board_value", "key": "556f09aae55c30cb", "lines": [
+   {"line": 7, "names": ["doing", "done", "todo"], "quote": "A board has three columns, in order: `todo`, `doing` and `done`. Each card holds:"},
+   {"line": 12, "names": ["high", "low", "normal", "urgent"], "quote": "- a `priority`: `low`, `normal`, `high` or `urgent`"},
+   {"line": 17, "names": ["doing", "done", "todo"], "quote": "`addCard` always puts a new card in `todo`. To change a card's column, use `moveCard`. You can move a card from any column to any other, so a card can also go back from `done` to `doing`. If you move a card to the column it is already in, nothing changes. Any other move sets a new `movedAt`. `updateCard` changes only the title, priority and tags. It never changes the column, and fields you leave out keep their current values."},
+   {"line": 22, "names": ["high", "low", "normal", "urgent"], "quote": "- **Priority**: must be `low`, `normal`, `high` or `urgent`. If you leave it out, it is `normal`."},
+   {"line": 28, "names": ["doing", "done", "todo"], "quote": "`WIP_LIMITS` sets how many cards each column can hold. `doing` holds at most 3 cards, and `todo` and `done` have no limit. If the target column of a move is already full, `moveCard` raises an `InvalidMoveError` (for example `column doing is full (at most 3 cards)`) and the card stays where it was. The limits apply only to moves, because new cards always go to `todo`, which has no limit. The `Board` constructor can take other limits instead of `WIP_LIMITS`."},
+   {"line": 37, "names": ["doing"], "quote": "| `doing` | column |"},
+   {"line": 38, "names": ["done"], "quote": "| `done` | column |"},
+   {"line": 39, "names": ["high"], "quote": "| `high` | priority |"},
+   {"line": 40, "names": ["low"], "quote": "| `low` | priority |"},
+   {"line": 41, "names": ["normal"], "quote": "| `normal` | priority |"},
+   {"line": 42, "names": ["todo"], "quote": "| `todo` | column |"},
+   {"line": 43, "names": ["urgent"], "quote": "| `urgent` | priority |"},
+   {"line": 53, "names": ["doing", "done", "todo"], "quote": "| `WIP_LIMITS` | todo: Infinity, doing: 3, done: Infinity | Caps how many cards each column can hold at once; todo and done have no limit, while doing allows at most 3 cards. |"}
+  ]},
+  {"doc": "docs/cli.md", "type": "board_value", "key": "6d09614b7753e978", "lines": [
+   {"line": 29, "names": ["high", "todo"], "quote": "Add a card to `todo` with a high priority and a tag. A title of several words can be given without quotes, because the extra arguments are joined with spaces. With `--json`, the new card prints as JSON, including the `id` it was given:"},
+   {"line": 35, "names": ["doing"], "quote": "Move the card to `doing`, using the id from the previous output:"},
+   {"line": 41, "names": ["doing"], "quote": "List the cards in the `doing` column. Each line shows the id, column, priority, title and tags:"},
+   {"line": 45, "names": ["doing", "high"], "quote": "<id> doing high Write docs [docs]"},
+   {"line": 52, "names": ["doing", "done", "todo"], "quote": "{\"todo\":0,\"doing\":1,\"done\":0,\"total\":1}"},
+   {"line": 73, "names": ["todo"], "quote": "| `add` | add <title> [-p priority] [-t tag]... | Add a card to todo. |"},
+   {"line": 74, "names": ["done"], "quote": "| `done` | done <id> | Move a card to done. |"},
+   {"line": 87, "names": ["doing", "done", "todo"], "quote": "| `--column` | -c | column (string) | Selects the column to filter by: todo, doing or done (list). |"},
+   {"line": 91, "names": ["high", "low", "normal", "urgent"], "quote": "| `--priority` | -p | <p> | Sets the priority: low, normal, high or urgent. |"}
+  ]},
+  {"doc": "docs/cli.md", "type": "cli_command", "key": "4abd31978ce8a555", "lines": [
+   {"line": 13, "names": ["add", "done", "list", "move", "rm", "stats", "tags"], "quote": "The commands are `add`, `list`, `move`, `done`, `rm`, `tags` and `stats`. Running `pinboard` with no command, or with `-h`/`--help`, prints the help text with every command's usage and summary."},
+   {"line": 17, "names": ["add", "done", "list", "move", "rm", "stats", "tags"], "quote": "If a command changes the board (`add`, `move`, `done` and `rm`), the board is written back to the file before anything is printed. `list`, `stats` and `tags` only read the board and never save it."},
+   {"line": 29, "names": ["add"], "quote": "Add a card to `todo` with a high priority and a tag. A title of several words can be given without quotes, because the extra arguments are joined with spaces. With `--json`, the new card prints as JSON, including the `id` it was given:"},
+   {"line": 32, "names": ["add"], "quote": "pinboard add Write docs -p high -t docs --json"},
+   {"line": 38, "names": ["move"], "quote": "pinboard move <id> doing"},
+   {"line": 44, "names": ["list"], "quote": "pinboard list -c doing"},
+   {"line": 51, "names": ["stats"], "quote": "pinboard stats --json"},
+   {"line": 58, "names": ["done"], "quote": "pinboard done <id>"},
+   {"line": 59, "names": ["rm"], "quote": "pinboard rm <id>"},
+   {"line": 65, "names": ["move"], "quote": "pinboard move nope done"},
+   {"line": 73, "names": ["add"], "quote": "| `add` | add <title> [-p priority] [-t tag]... | Add a card to todo. |"},
+   {"line": 74, "names": ["done"], "quote": "| `done` | done <id> | Move a card to done. |"},
+   {"line": 75, "names": ["list"], "quote": "| `list` | list [-c column] [-p priority] [-t tag] | List cards, in board order. |"},
+   {"line": 76, "names": ["move"], "quote": "| `move` | move <id> <column> | Move a card to another column. |"},
+   {"line": 77, "names": ["rm"], "quote": "| `rm` | rm <id> | Remove a card. |"},
+   {"line": 78, "names": ["stats"], "quote": "| `stats` | stats | Count the cards in each column. |"},
+   {"line": 79, "names": ["tags"], "quote": "| `tags` | tags | List the tags in use, with how many cards carry each. |"}
+  ]},
+  {"doc": "docs/cli.md", "type": "cli_option", "key": "1b7592ab24ef3993", "lines": [
+   {"line": 13, "names": ["--help"], "quote": "Running `pinboard` with no command, or with `-h`/`--help`, prints the help text with every command's usage and summary."},
+   {"line": 15, "names": ["--file", "-f"], "quote": "To pick a different file, pass `-f`/`--file <path>`. The board is loaded before the command runs."},
+   {"line": 19, "names": ["--json"], "quote": "**Output.** Each card prints on one line with its id, column, priority and title, then its tags in brackets if it has any. With `--json`, each card prints as a JSON object and `stats` prints one JSON object."},
+   {"line": 23, "names": ["--help"], "quote": "- `0`: the command ran, or help was requested with `--help`."},
+   {"line": 32, "names": ["--json", "-p", "-t"], "quote": "pinboard add Write docs -p high -t docs --json"},
+   {"line": 44, "names": ["-c"], "quote": "pinboard list -c doing"},
+   {"line": 51, "names": ["--json"], "quote": "pinboard stats --json"},
+   {"line": 87, "names": ["--column", "-c"], "quote": "| `--column` | -c | column (string) | Selects the column to filter by: todo, doing or done (list). |"},
+   {"line": 88, "names": ["--file", "-f"], "quote": "| `--file` | -f | path (string) | Sets the board file to use instead of PINBOARD_FILE or pinboard.json. |"},
+   {"line": 89, "names": ["--help", "-h"], "quote": "| `--help` | -h | - | Prints the help text. |"},
+   {"line": 90, "names": ["--json"], "quote": "| `--json` | none | - | Prints JSON instead of text. |"},
+   {"line": 91, "names": ["--priority", "-p"], "quote": "| `--priority` | -p | <p> | Sets the priority: low, normal, high or urgent. |"},
+   {"line": 92, "names": ["--tag", "-t"], "quote": "| `--tag` | -t | tag (string, repeatable) | Adds a tag; repeat it to add several (add, list). |"}
+  ]},
+  {"doc": "docs/configuration.md", "type": "env_var", "key": "1e2a120ced865bc3", "lines": [
+   {"line": 7, "names": ["PINBOARD_FILE"], "quote": "Its path comes from the `PINBOARD_FILE` environment variable, with surrounding whitespace removed."},
+   {"line": 18, "names": ["PINBOARD_FILE"], "quote": "| `PINBOARD_FILE` | pinboard.json | core | Sets the path of the file where the board is stored; the trimmed value is used, and pinboard.json in the working directory is used when it is not set. |"},
+   {"line": 19, "names": ["PINBOARD_HOST"], "quote": "| `PINBOARD_HOST` | 127.0.0.1 | server | Host address the server binds to. |"},
+   {"line": 20, "names": ["PINBOARD_LOG"], "quote": "| `PINBOARD_LOG` | false | server | Enables one log line per request when set to 1 or true. |"},
+   {"line": 21, "names": ["PINBOARD_PORT"], "quote": "| `PINBOARD_PORT` | 4000 | server | Sets the port the server listens on; must be an integer from 1 to 65535. |"}
+  ]},
+  {"doc": "docs/contributing.md", "type": "npm_script", "key": "e016b9c64be7a74c", "lines": [
+   {"line": 47, "names": ["build (@pinboard/cli)"], "quote": "| `build (@pinboard/cli)` | tsc -b |"},
+   {"line": 48, "names": ["build (@pinboard/core)"], "quote": "| `build (@pinboard/core)` | tsc -b |"},
+   {"line": 49, "names": ["build (@pinboard/server)"], "quote": "| `build (@pinboard/server)` | tsc -b |"},
+   {"line": 50, "names": ["build (pinboard)"], "quote": "| `build (pinboard)` | npm run build --workspaces |"},
+   {"line": 51, "names": ["dev (@pinboard/cli)"], "quote": "| `dev (@pinboard/cli)` | node --conditions=development --import tsx src/main.ts |"},
+   {"line": 52, "names": ["dev (@pinboard/server)"], "quote": "| `dev (@pinboard/server)` | node --conditions=development --import tsx src/main.ts |"},
+   {"line": 53, "names": ["lint (@pinboard/cli)"], "quote": "| `lint (@pinboard/cli)` | tsc -b --noEmit --force |"},
+   {"line": 54, "names": ["serve (pinboard)"], "quote": "| `serve (pinboard)` | npm run start -w @pinboard/server |"},
+   {"line": 55, "names": ["start (@pinboard/server)"], "quote": "| `start (@pinboard/server)` | node dist/main.js |"},
+   {"line": 56, "names": ["test (@pinboard/cli)"], "quote": "| `test (@pinboard/cli)` | node --conditions=development --import tsx --test test/*.test.ts |"},
+   {"line": 57, "names": ["test (@pinboard/core)"], "quote": "| `test (@pinboard/core)` | node --conditions=development --import tsx --test test/*.test.ts |"},
+   {"line": 58, "names": ["test (@pinboard/server)"], "quote": "| `test (@pinboard/server)` | node --conditions=development --import tsx --test test/*.test.ts |"},
+   {"line": 59, "names": ["test (pinboard)"], "quote": "| `test (pinboard)` | npm test --workspaces |"},
+   {"line": 60, "names": ["typecheck (@pinboard/cli)"], "quote": "| `typecheck (@pinboard/cli)` | tsc -b --noEmit |"},
+   {"line": 61, "names": ["typecheck (@pinboard/core)"], "quote": "| `typecheck (@pinboard/core)` | tsc -b --noEmit |"},
+   {"line": 62, "names": ["typecheck (@pinboard/server)"], "quote": "| `typecheck (@pinboard/server)` | tsc -b --noEmit |"},
+   {"line": 63, "names": ["typecheck (pinboard)"], "quote": "| `typecheck (pinboard)` | tsc -b |"}
+  ]},
+  {"doc": "docs/http-api.md", "type": "api_error", "key": "a45753570c3f700d", "lines": [
+   {"line": 24, "names": ["CardNotFoundError"], "quote": "- `CardNotFoundError` → 404"},
+   {"line": 25, "names": ["InvalidMoveError"], "quote": "- `InvalidMoveError` → 409"},
+   {"line": 26, "names": ["ValidationError"], "quote": "- `ValidationError` → 422. For this error the body also has a `field` property that names the field that failed."},
+   {"line": 94, "names": ["CardNotFoundError"], "quote": "| `CardNotFoundError` | 404 | Raised when no card has the given id, mapping to HTTP status 404. |"},
+   {"line": 95, "names": ["InvalidMoveError"], "quote": "| `InvalidMoveError` | 409 | Raised when the board does not allow a move, such as moving a card into a full column, mapping to HTTP status 409. |"},
+   {"line": 96, "names": ["ValidationError"], "quote": "| `ValidationError` | 422 | Raised when a field of a request is not valid, mapping to HTTP status 422; the field name is recorded on the error. |"}
+  ]},
+  {"doc": "docs/http-api.md", "type": "api_route", "key": "bda898dd9bd35489", "lines": [
+   {"line": 15, "names": ["DELETE /cards/:id", "PATCH /cards/:id", "POST /cards", "POST /cards/:id/move"], "quote": "Every route that changes the board calls the saver before it responds. These are `POST /cards`, `PATCH /cards/:id`, `POST /cards/:id/move` and `DELETE /cards/:id`."},
+   {"line": 35, "names": ["POST /cards"], "quote": "POST /cards"},
+   {"line": 46, "names": ["POST /cards/<id>/move"], "quote": "POST /cards/<id>/move"},
+   {"line": 54, "names": ["GET /stats"], "quote": "**Read the stats.** `GET /stats` returns how many cards each column holds. After the move above, with one card on the board, it returns:"},
+   {"line": 63, "names": ["POST /cards"], "quote": "POST /cards"},
+   {"line": 69, "names": ["GET /cards"], "quote": "An unknown column in a filter fails in the same way: `GET /cards?column=later` returns 422."},
+   {"line": 71, "names": ["DELETE /cards/<id>", "GET /cards/<id>"], "quote": "**Delete the card.** `DELETE /cards/<id>` returns `204` with no body. After that, `GET /cards/<id>` returns 404."},
+   {"line": 78, "names": ["DELETE /cards/:id"], "quote": "| DELETE | /cards/:id | Removes the card with the given id, saves the board, and returns 204 with no body. |"},
+   {"line": 79, "names": ["GET /cards"], "quote": "| GET | /cards | Lists cards, optionally filtered by column and tag query parameters. |"},
+   {"line": 80, "names": ["GET /cards/:id"], "quote": "| GET | /cards/:id | Returns the card with the given id. |"},
+   {"line": 81, "names": ["GET /health"], "quote": "| GET | /health | Returns a status of ok to show the server is running. |"},
+   {"line": 82, "names": ["GET /stats"], "quote": "| GET | /stats | Returns statistics about the board. |"},
+   {"line": 83, "names": ["GET /tags"], "quote": "| GET | /tags | Returns the count of cards for each tag on the board. |"},
+   {"line": 84, "names": ["PATCH /cards/:id"], "quote": "| PATCH | /cards/:id | Updates the card with the given id using the request body, saves the board, and returns the updated card. |"},
+   {"line": 85, "names": ["POST /cards"], "quote": "| POST | /cards | Adds a new card from the request body, saves the board, and returns it with 201 status and a location header. |"},
+   {"line": 86, "names": ["POST /cards/:id/move"], "quote": "| POST | /cards/:id/move | Moves the card with the given id to the column in the request body, saves the board, and returns the card. |"}
+  ]},
+  {"doc": "docs/http-api.md", "type": "board_value", "key": "9a56ce25333bc98c", "lines": [
+   {"line": 32, "names": ["high", "low", "normal", "urgent"], "quote": "a `title`, plus optional `priority` (`low`, `normal`, `high` or `urgent`) and `tags`."},
+   {"line": 43, "names": ["doing", "done", "todo"], "quote": "Send the target column, which is one of `todo`, `doing` or `done`:"},
+   {"line": 49, "names": ["doing"], "quote": "{\"column\": \"doing\"}"},
+   {"line": 52, "names": ["doing"], "quote": "The response is the updated card, with `\"column\": \"doing\"`. If you leave out `column`, the server returns a 422 error with `\"field\": \"column\"`."},
+   {"line": 57, "names": ["doing", "done", "todo"], "quote": "{\"todo\": 0, \"doing\": 1, \"done\": 0, \"total\": 1}"}
+  ]},
+  {"doc": "docs/http-api.md", "type": "env_var", "key": "9b6e06413c205eae", "lines": [
+   {"line": 9, "names": ["PINBOARD_FILE", "PINBOARD_PORT"], "quote": "1. Reads its settings with `loadConfig`. By default these are port `4000`, host `127.0.0.1` and file `pinboard.json`. You can change them with environment variables such as `PINBOARD_PORT` and `PINBOARD_FILE`."}
+  ]}
+ ],
+ "written": {
+  "ai:AGENTS.md#agents-commands": "- `npm install`: Install dependencies\n- `npm run build`: Build all workspaces\n- `npm test`: Run tests in all workspaces\n- `npm run typecheck`: Type-check (tsc -b)\n- `npm run serve`: Start the HTTP server",
+  "ai:AGENTS.md#agents-docs": "- [Board rules](docs/board.md)\n- [Command line tool](docs/cli.md)\n- [Configuration](docs/configuration.md)\n- [Contributing](docs/contributing.md)\n- [HTTP API](docs/http-api.md)",
+  "ai:AGENTS.md#agents-facts": "- **api_route** (9): Each HTTP route registered on the Express app (app.get/post/patch/delete calls), with its method and path. Documented in `docs/http-api.md`.\n  `DELETE /cards/:id`, `GET /cards`, `GET /cards/:id`, `GET /health`, `GET /stats`, `GET /tags`, `PATCH /cards/:id`, `POST /cards`, `POST /cards/:id/move`\n- **cli_command** (7): Each command in the COMMANDS table of the pinboard CLI, with its usage string and summary. Documented in `docs/cli.md`.\n  `add`, `done`, `list`, `move`, `rm`, `stats`, `tags`\n- **cli_option** (6): Each command line option the pinboard CLI parses (long and short forms, such as --json, -f, -p, -t, -c), with whether it takes a value; leave out undocumented or internal options. Documented in `docs/cli.md`.\n  `--column`, `--file`, `--help`, `--json`, `--priority`, `--tag`\n- **env_var** (4): Each environment variable read from process.env (such as PINBOARD_FILE, PINBOARD_PORT, PINBOARD_HOST), with its default and the package that reads it. Documented in `docs/http-api.md`, `docs/configuration.md`.\n  `PINBOARD_FILE`, `PINBOARD_HOST`, `PINBOARD_LOG`, `PINBOARD_PORT`\n- **board_limit** (3): Each exported limit constant that users run into, such as the longest card title, the per-column card limits and the largest request body, with its value. Documented in `docs/board.md`.\n  `MAX_BODY`, `MAX_TITLE_LENGTH`, `WIP_LIMITS`\n- **board_value** (7): Each allowed value of the board's enumerated types: the columns (Column, COLUMNS) and the card priorities (Priority). Documented in `docs/cli.md`, `docs/http-api.md`, `docs/board.md`.\n  `doing`, `done`, `high`, `low`, `normal`, `todo`, `urgent`\n- **api_error** (3): Each error class extending PinboardError, with the HTTP status it maps to and when it is raised. Documented in `docs/http-api.md`.\n  `CardNotFoundError`, `InvalidMoveError`, `ValidationError`\n- **npm_script** (17): Each script in the scripts block of the root package.json and of each workspace package's package.json, with the command it runs. Documented in `docs/contributing.md`.\n  `build (@pinboard/cli)`, `build (@pinboard/core)`, `build (@pinboard/server)`, `build (pinboard)`, `dev (@pinboard/cli)`, `dev (@pinboard/server)`, `lint (@pinboard/cli)`, `serve (pinboard)`, `start (@pinboard/server)`, `test (@pinboard/cli)`, `test (@pinboard/core)`, `test (@pinboard/server)`, `test (pinboard)`, `typecheck (@pinboard/cli)`, `typecheck (@pinboard/core)`, `typecheck (@pinboard/server)`, `typecheck (pinboard)`",
+  "ai:AGENTS.md#agents-layout": "- `./` (5 files, top level): Root npm workspace for \"pinboard\", a small kanban board made of three packages: @pinboard/core, @pinboard/cli, and @pinboard/server. ([card](ai-docs/cards/root.md))\n- `.github/` (1 file): Defines the GitHub Actions workflow that runs docnevis on this repository: it reports outdated docs and fails the check on pull requests, and on pushes to main... ([card](ai-docs/cards/github.md))\n- `packages/cli/` (5 files): The `pinboard` command-line interface (package `@pinboard/cli`). ([card](ai-docs/cards/packages-cli.md))\n- `packages/core/` (8 files): The board model for Pinboard: cards in three columns (todo, doing, done), with validation, work-in-progress (WIP) limits on moves, and saving to and loading... ([card](ai-docs/cards/packages-core.md))\n- `packages/server/` (6 files): HTTP JSON API (Express 5) that serves one board from @pinboard/core. ([card](ai-docs/cards/packages-server.md))",
+  "ai:AGENTS.md#agents-overview": "pinboard is a small kanban board written in TypeScript. It is one npm workspace with three packages: `packages/core` (the core library), `packages/cli` (a command line tool with commands such as `add`, `list`, `move`, `done`, `rm` and `stats`) and `packages/server` (an Express HTTP server with routes such as `GET /cards`, `POST /cards` and `POST /cards/:id/move`). Boards have the columns `todo`, `doing` and `done`, and cards have the priorities `low`, `normal`, `high` and `urgent`. Configuration comes from the environment variables `PINBOARD_FILE`, `PINBOARD_PORT`, `PINBOARD_HOST` and `PINBOARD_LOG`. The project needs Node.js >=22.",
+  "ai:AGENTS.md#agents-rules": "- Sections between `docnevis:begin` and `docnevis:end` markers, in these docs and in\n  this file, are generated. Change the code or `.docnevis.yml`, not the generated text.\n- After changing code, run `docnevis check` to see which docs it made outdated, and\n  `docnevis run --mode write` to update them.\n- `.docnevis/decisions.json` records parts of the docs reviewed as \"no change needed\".",
+  "ai:CLAUDE.md": "7b3a44646a69acbd",
+  "ai:ai-docs/cards/github.md": "1ca903846fb31bd0",
+  "ai:ai-docs/cards/packages-cli.md": "974322b62273ace4",
+  "ai:ai-docs/cards/packages-core.md": "19412d5c577269b3",
+  "ai:ai-docs/cards/packages-server.md": "7d7a3097d7cf1299",
+  "ai:ai-docs/cards/root.md": "41485b6c7cd083da",
+  "ai:llms-full.txt": "e00dcfd0829a8d23",
+  "ai:llms.txt": "09f2414dcc32377f",
+  "docs/board.md#board-board-limit": "| Limit | Value | Description |\n| --- | --- | --- |\n| `MAX_BODY` | 32kb | Largest request body the API reads, set to 32kb. |\n| `MAX_TITLE_LENGTH` | 120 | Restricts the length of a card title to at most 120 characters. |\n| `WIP_LIMITS` | todo: Infinity, doing: 3, done: Infinity | Caps how many cards each column can hold at once; todo and done have no limit, while doing allows at most 3 cards. |",
+  "docs/board.md#board-board-value": "| Value | Kind |\n| --- | --- |\n| `doing` | column |\n| `done` | column |\n| `high` | priority |\n| `low` | priority |\n| `normal` | priority |\n| `todo` | column |\n| `urgent` | priority |",
+  "docs/cli.md#cli-cli-command": "| Command | Usage | Summary |\n| --- | --- | --- |\n| `add` | add <title> [-p priority] [-t tag]... | Add a card to todo. |\n| `done` | done <id> | Move a card to done. |\n| `list` | list [-c column] [-p priority] [-t tag] | List cards, in board order. |\n| `move` | move <id> <column> | Move a card to another column. |\n| `rm` | rm <id> | Remove a card. |\n| `stats` | stats | Count the cards in each column. |\n| `tags` | tags | List the tags in use, with how many cards carry each. |",
+  "docs/cli.md#cli-cli-option": "| Option | Short | Value | Description |\n| --- | --- | --- | --- |\n| `--column` | -c | column (string) | Selects the column to filter by: todo, doing or done (list). |\n| `--file` | -f | path (string) | Sets the board file to use instead of PINBOARD_FILE or pinboard.json. |\n| `--help` | -h | - | Prints the help text. |\n| `--json` | none | - | Prints JSON instead of text. |\n| `--priority` | -p | <p> | Sets the priority: low, normal, high or urgent. |\n| `--tag` | -t | tag (string, repeatable) | Adds a tag; repeat it to add several (add, list). |",
+  "docs/configuration.md#configuration-env-var": "| Variable | Default | Used by | Description |\n| --- | --- | --- | --- |\n| `PINBOARD_FILE` | pinboard.json | core | Sets the path of the file where the board is stored; the trimmed value is used, and pinboard.json in the working directory is used when it is not set. |\n| `PINBOARD_HOST` | 127.0.0.1 | server | Host address the server binds to. |\n| `PINBOARD_LOG` | false | server | Enables one log line per request when set to 1 or true. |\n| `PINBOARD_PORT` | 4000 | server | Sets the port the server listens on; must be an integer from 1 to 65535. |",
+  "docs/contributing.md#contributing-npm-script": "| Script | Command |\n| --- | --- |\n| `build (@pinboard/cli)` | tsc -b |\n| `build (@pinboard/core)` | tsc -b |\n| `build (@pinboard/server)` | tsc -b |\n| `build (pinboard)` | npm run build --workspaces |\n| `dev (@pinboard/cli)` | node --conditions=development --import tsx src/main.ts |\n| `dev (@pinboard/server)` | node --conditions=development --import tsx src/main.ts |\n| `lint (@pinboard/cli)` | tsc -b --noEmit --force |\n| `serve (pinboard)` | npm run start -w @pinboard/server |\n| `start (@pinboard/server)` | node dist/main.js |\n| `test (@pinboard/cli)` | node --conditions=development --import tsx --test test/*.test.ts |\n| `test (@pinboard/core)` | node --conditions=development --import tsx --test test/*.test.ts |\n| `test (@pinboard/server)` | node --conditions=development --import tsx --test test/*.test.ts |\n| `test (pinboard)` | npm test --workspaces |\n| `typecheck (@pinboard/cli)` | tsc -b --noEmit |\n| `typecheck (@pinboard/core)` | tsc -b --noEmit |\n| `typecheck (@pinboard/server)` | tsc -b --noEmit |\n| `typecheck (pinboard)` | tsc -b |",
+  "docs/http-api.md#http-api-api-error": "| Error | Status | When |\n| --- | --- | --- |\n| `CardNotFoundError` | 404 | Raised when no card has the given id, mapping to HTTP status 404. |\n| `InvalidMoveError` | 409 | Raised when the board does not allow a move, such as moving a card into a full column, mapping to HTTP status 409. |\n| `ValidationError` | 422 | Raised when a field of a request is not valid, mapping to HTTP status 422; the field name is recorded on the error. |",
+  "docs/http-api.md#http-api-api-route": "| Method | Path | Description |\n| --- | --- | --- |\n| DELETE | /cards/:id | Removes the card with the given id, saves the board, and returns 204 with no body. |\n| GET | /cards | Lists cards, optionally filtered by column and tag query parameters. |\n| GET | /cards/:id | Returns the card with the given id. |\n| GET | /health | Returns a status of ok to show the server is running. |\n| GET | /stats | Returns statistics about the board. |\n| GET | /tags | Returns the count of cards for each tag on the board. |\n| PATCH | /cards/:id | Updates the card with the given id using the request body, saves the board, and returns the updated card. |\n| POST | /cards | Adds a new card from the request body, saves the board, and returns it with 201 status and a location header. |\n| POST | /cards/:id/move | Moves the card with the given id to the column in the request body, saves the board, and returns the card. |"
+ }
+}

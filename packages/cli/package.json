@@ -1,0 +1,19 @@
+{
+  "name": "@pinboard/cli",
+  "version": "0.1.0",
+  "description": "The pinboard command: add, list and move cards from a terminal.",
+  "type": "module",
+  "bin": {
+    "pinboard": "dist/main.js"
+  },
+  "dependencies": {
+    "@pinboard/core": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "node --conditions=development --import tsx --test test/*.test.ts",
+    "typecheck": "tsc -b --noEmit",
+    "dev": "node --conditions=development --import tsx src/main.ts",
+    "lint": "tsc -b --noEmit --force"
+  }
+}
