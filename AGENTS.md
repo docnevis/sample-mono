@@ -6,13 +6,13 @@ the text outside them freely.
 
 ## Overview
 
-<!-- docnevis:begin id=agents-overview source=f54c0340bab108fc -->
+<!-- docnevis:begin id=agents-overview source=e31050ce44e20dc9 -->
 pinboard is a small kanban board written in TypeScript. It is one npm workspace with three packages: `packages/core` (the core library), `packages/cli` (a command line tool with commands such as `add`, `list`, `move`, `done`, `rm` and `stats`) and `packages/server` (an Express HTTP server with routes such as `GET /cards`, `POST /cards` and `POST /cards/:id/move`). Boards have the columns `todo`, `doing` and `done`, and cards have the priorities `low`, `normal`, `high` and `urgent`. Configuration comes from the environment variables `PINBOARD_FILE`, `PINBOARD_PORT`, `PINBOARD_HOST` and `PINBOARD_LOG`. The project needs Node.js >=22.
 <!-- docnevis:end -->
 
 ## Commands
 
-<!-- docnevis:begin id=agents-commands source=f54c0340bab108fc -->
+<!-- docnevis:begin id=agents-commands source=e31050ce44e20dc9 -->
 - `npm install`: Install dependencies
 - `npm run build`: Build all workspaces
 - `npm test`: Run tests in all workspaces
@@ -24,7 +24,7 @@ pinboard is a small kanban board written in TypeScript. It is one npm workspace 
 
 <!-- docnevis:begin id=agents-layout -->
 - `./` (5 files, top level): Root npm workspace for "pinboard", a small kanban board made of three packages: @pinboard/core, @pinboard/cli, and @pinboard/server. ([card](ai-docs/cards/root.md))
-- `.github/` (1 file): Defines the GitHub Actions workflow that runs docnevis on this repository: it reports outdated docs and fails the check on pull requests, and on pushes to main... ([card](ai-docs/cards/github.md))
+- `.github/` (2 files): Defines the GitHub Actions workflow that runs docnevis on this repository, plus a Dependabot config that opens weekly pull requests for newer Action releases... ([card](ai-docs/cards/github.md))
 - `packages/cli/` (5 files): The `pinboard` command-line interface (package `@pinboard/cli`). ([card](ai-docs/cards/packages-cli.md))
 - `packages/core/` (8 files): The board model for Pinboard: cards in three columns (todo, doing, done), with validation, work-in-progress (WIP) limits on moves, and saving to and loading... ([card](ai-docs/cards/packages-core.md))
 - `packages/server/` (6 files): HTTP JSON API (Express 5) that serves one board from @pinboard/core. ([card](ai-docs/cards/packages-server.md))
