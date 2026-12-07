@@ -2,9 +2,9 @@
   "version": 1,
   "sources": {
     "github.com/docnevis/sample-mono": {
-      "commit": "d3896b7f4af4f456f13368f1be98ff555adf9f28",
-      "facts_sha256": "717115c58426336c3f9dc335154653b8cb382ec348f6a4fa98622c5ba92987da",
-      "synced_at": "2026-12-05T15:51:43+00:00"
+      "commit": "a55d94cf626c43cbbe38fe9889c415a054a35fcb",
+      "facts_sha256": "2184322c6e1a4cd54a42596fa4be71fd96b4ed3a331a743b00b35d99b444e088",
+      "synced_at": "2026-12-07T10:56:43+00:00"
     }
   }
 }

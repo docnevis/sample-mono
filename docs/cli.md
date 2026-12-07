@@ -10,11 +10,11 @@ How to use the pinboard command line tool: its commands, options and exit codes.
 pinboard <command> [arguments] [options]
 ```
 
-The commands are `add`, `list`, `move`, `done`, `rm`, `tags` and `stats`. Running `pinboard` with no command, or with `-h`/`--help`, prints the help text with every command's usage and summary.
+The commands are `add`, `list`, `show`, `move`, `done`, `rm`, `tags` and `stats`. Running `pinboard` with no command, or with `-h`/`--help`, prints the help text with every command's usage and summary.
 
 **Board file.** By default the tool uses the file named in the `PINBOARD_FILE` environment variable. If that is not set, it uses `pinboard.json`. To pick a different file, pass `-f`/`--file <path>`. The board is loaded before the command runs.
 
-**Saving.** If a command changes the board (`add`, `move`, `done` and `rm`), the board is written back to the file before anything is printed. `list`, `stats` and `tags` only read the board and never save it.
+**Saving.** If a command changes the board (`add`, `move`, `done` and `rm`), the board is written back to the file before anything is printed. `list`, `show`, `stats` and `tags` only read the board and never save it.
 
 **Output.** Each card prints on one line with its id, column, priority and title, then its tags in brackets if it has any. With `--json`, each card prints as a JSON object and `stats` prints one JSON object.
 
@@ -75,6 +75,7 @@ pinboard move nope done
 | `list` | list [-c column] [-p priority] [-t tag] | List cards, in board order. |
 | `move` | move <id> <column> | Move a card to another column. |
 | `rm` | rm <id> | Remove a card. |
+| `show` | show <id> | Print one card. |
 | `stats` | stats | Count the cards in each column. |
 | `tags` | tags | List the tags in use, with how many cards carry each. |
 <!-- docnevis:end -->

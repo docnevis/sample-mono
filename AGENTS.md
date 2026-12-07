@@ -6,13 +6,13 @@ the text outside them freely.
 
 ## Overview
 
-<!-- docnevis:begin id=agents-overview source=bcfc80a10607217c -->
+<!-- docnevis:begin id=agents-overview source=b2611091f5ed4d64 -->
 pinboard is a small kanban board written in TypeScript. It is one npm workspace with three packages: `packages/core` (the core library), `packages/cli` (a command line tool with commands such as `add`, `list`, `move`, `done`, `rm` and `stats`) and `packages/server` (an Express HTTP server with routes such as `GET /cards`, `POST /cards` and `POST /cards/:id/move`). Boards have the columns `todo`, `doing` and `done`, and cards have the priorities `low`, `normal`, `high` and `urgent`. Configuration comes from the environment variables `PINBOARD_FILE`, `PINBOARD_PORT`, `PINBOARD_HOST` and `PINBOARD_LOG`. The project needs Node.js >=22.
 <!-- docnevis:end -->
 
 ## Commands
 
-<!-- docnevis:begin id=agents-commands source=bcfc80a10607217c -->
+<!-- docnevis:begin id=agents-commands source=b2611091f5ed4d64 -->
 - `npm install`: Install dependencies
 - `npm run build`: Build all workspaces
 - `npm test`: Run tests in all workspaces
@@ -35,8 +35,8 @@ pinboard is a small kanban board written in TypeScript. It is one npm workspace 
 <!-- docnevis:begin id=agents-facts -->
 - **api_route** (9): Each HTTP route registered on the Express app (app.get/post/patch/delete calls), with its method and path. Documented in `docs/http-api.md`.
   `DELETE /cards/:id`, `GET /cards`, `GET /cards/:id`, `GET /health`, `GET /stats`, `GET /tags`, `PATCH /cards/:id`, `POST /cards`, `POST /cards/:id/move`
-- **cli_command** (7): Each command in the COMMANDS table of the pinboard CLI, with its usage string and summary. Documented in `docs/cli.md`.
-  `add`, `done`, `list`, `move`, `rm`, `stats`, `tags`
+- **cli_command** (8): Each command in the COMMANDS table of the pinboard CLI, with its usage string and summary. Documented in `docs/cli.md`.
+  `add`, `done`, `list`, `move`, `rm`, `show`, `stats`, `tags`
 - **cli_option** (6): Each command line option the pinboard CLI parses (long and short forms, such as --json, -f, -p, -t, -c), with whether it takes a value; leave out undocumented or internal options. Documented in `docs/cli.md`.
   `--column`, `--file`, `--help`, `--json`, `--priority`, `--tag`
 - **env_var** (4): Each environment variable read from process.env (such as PINBOARD_FILE, PINBOARD_PORT, PINBOARD_HOST), with its default and the package that reads it. Documented in `docs/http-api.md`, `docs/configuration.md`.

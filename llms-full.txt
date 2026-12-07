@@ -86,11 +86,11 @@ How to use the pinboard command line tool: its commands, options and exit codes.
 pinboard <command> [arguments] [options]
 ```
 
-The commands are `add`, `list`, `move`, `done`, `rm`, `tags` and `stats`. Running `pinboard` with no command, or with `-h`/`--help`, prints the help text with every command's usage and summary.
+The commands are `add`, `list`, `show`, `move`, `done`, `rm`, `tags` and `stats`. Running `pinboard` with no command, or with `-h`/`--help`, prints the help text with every command's usage and summary.
 
 **Board file.** By default the tool uses the file named in the `PINBOARD_FILE` environment variable. If that is not set, it uses `pinboard.json`. To pick a different file, pass `-f`/`--file <path>`. The board is loaded before the command runs.
 
-**Saving.** If a command changes the board (`add`, `move`, `done` and `rm`), the board is written back to the file before anything is printed. `list`, `stats` and `tags` only read the board and never save it.
+**Saving.** If a command changes the board (`add`, `move`, `done` and `rm`), the board is written back to the file before anything is printed. `list`, `show`, `stats` and `tags` only read the board and never save it.
 
 **Output.** Each card prints on one line with its id, column, priority and title, then its tags in brackets if it has any. With `--json`, each card prints as a JSON object and `stats` prints one JSON object.
 
@@ -150,6 +150,7 @@ pinboard move nope done
 | `list` | list [-c column] [-p priority] [-t tag] | List cards, in board order. |
 | `move` | move <id> <column> | Move a card to another column. |
 | `rm` | rm <id> | Remove a card. |
+| `show` | show <id> | Print one card. |
 | `stats` | stats | Count the cards in each column. |
 | `tags` | tags | List the tags in use, with how many cards carry each. |
 
@@ -384,8 +385,8 @@ pinboard is a small kanban board written in TypeScript. It is one npm workspace 
 
 - **api_route** (9): Each HTTP route registered on the Express app (app.get/post/patch/delete calls), with its method and path. Documented in `docs/http-api.md`.
   `DELETE /cards/:id`, `GET /cards`, `GET /cards/:id`, `GET /health`, `GET /stats`, `GET /tags`, `PATCH /cards/:id`, `POST /cards`, `POST /cards/:id/move`
-- **cli_command** (7): Each command in the COMMANDS table of the pinboard CLI, with its usage string and summary. Documented in `docs/cli.md`.
-  `add`, `done`, `list`, `move`, `rm`, `stats`, `tags`
+- **cli_command** (8): Each command in the COMMANDS table of the pinboard CLI, with its usage string and summary. Documented in `docs/cli.md`.
+  `add`, `done`, `list`, `move`, `rm`, `show`, `stats`, `tags`
 - **cli_option** (6): Each command line option the pinboard CLI parses (long and short forms, such as --json, -f, -p, -t, -c), with whether it takes a value; leave out undocumented or internal options. Documented in `docs/cli.md`.
   `--column`, `--file`, `--help`, `--json`, `--priority`, `--tag`
 - **env_var** (4): Each environment variable read from process.env (such as PINBOARD_FILE, PINBOARD_PORT, PINBOARD_HOST), with its default and the package that reads it. Documented in `docs/http-api.md`, `docs/configuration.md`.
@@ -496,7 +497,7 @@ The workflow runs on ubuntu-latest. It checks out the repository with fetch-dept
 
 ## Purpose
 
-The `pinboard` command-line interface (package `@pinboard/cli`). It parses argv, dispatches to one of seven board commands (add, list, move, done, rm, tags, stats), loads and saves the board file through `@pinboard/core`, and maps results to exit codes.
+The `pinboard` command-line interface (package `@pinboard/cli`). It parses argv, dispatches to one of eight board commands (add, list, show, move, done, rm, tags, stats), loads and saves the board file through `@pinboard/core`, and maps results to exit codes.
 
 ## Key files
 
@@ -511,7 +512,7 @@ The `pinboard` command-line interface (package `@pinboard/cli`). It parses argv,
 - bin: pinboard -> dist/main.js
 - main(argv, out?, err?): Promise<number> exported from src/main.ts
 - COMMANDS, Outcome, Options exported from src/commands.ts
-- Commands: add, list, move, done, rm, tags, stats
+- Commands: add, list, show, move, done, rm, tags, stats
 - Options: -f/--file, -c/--column, -p/--priority, -t/--tag (repeatable), --json, -h/--help
 - Exit codes: 0 ok, 1 bad usage, 2 board refused (PinboardError)
 - Core APIs used: Board (addCard, listCards, moveCard, removeCard, tagCounts, stats), Card, Column, ValidationError, parseColumn, PinboardError, boardFile, loadBoard, saveBoard
@@ -525,8 +526,8 @@ main() parses argv with node:util parseArgs, takes the first positional as the c
 - Adding a command requires a COMMANDS entry and, for new flags, a parseArgs option plus an Options field. The HELP string is hand-written for options and does not come from the command table.
 - Handlers mutate the board before saveBoard runs. A thrown error skips the save, so a failed command leaves the file unchanged.
 - `list` passes only `o.tag[0]` to listCards, so extra -t values are silently ignored.
-- `add`, `list` and `stats` cast `-p`/`--priority` to Card["priority"] without checking it here. Any validation depends on core.
-- `done` and `rm` require exactly one argument (via one()). `move` requires an id and a column, and checks the column with parseColumn.
+- `add` and `list` cast `-p`/`--priority` to Card["priority"] without checking it here. Any validation depends on core.
+- `show`, `done` and `rm` require exactly one argument (via one()). `move` requires an id and a column, and checks the column with parseColumn.
 - No command plus no --help returns exit 1, while --help alone returns 0. An unknown command returns 1.
 - The run-as-script check compares import.meta.url with `file://${process.argv[1]}` or endsWith("main.ts"). Changes to the entry path can break the CLI silently.
 - @pinboard/core is pinned to exact version 0.1.0 and needs a built reference, since tsconfig references ../core. Tests and dev run through tsx with --conditions=development.
