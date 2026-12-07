@@ -56,6 +56,11 @@ export const COMMANDS: Record<string, { usage: string; summary: string; run: Han
       return { lines: cards.map((c) => show(c, o.json)), changed: false };
     },
   },
+  show: {
+    usage: "show <id>",
+    summary: "Print one card.",
+    run: (board, args, o) => ({ lines: [show(board.getCard(one(args, "id")), o.json)], changed: false }),
+  },
   move: {
     usage: "move <id> <column>",
     summary: "Move a card to another column.",

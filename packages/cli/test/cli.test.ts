@@ -19,6 +19,9 @@ test("add, list, move and stats", async () => {
   assert.equal(added.code, 0);
   const card = JSON.parse(added.out[0] ?? "{}");
   assert.equal(card.title, "Write docs");
+  const shown = await run(file, "show", card.id, "--json");
+  assert.deepEqual(JSON.parse(shown.out[0] ?? "{}"), card);
+  assert.notEqual((await run(file, "show", "nope")).code, 0);
   assert.equal((await run(file, "move", card.id, "doing")).code, 0);
   assert.match((await run(file, "list", "-c", "doing")).out[0] ?? "", /doing  high/);
   assert.deepEqual(JSON.parse((await run(file, "stats", "--json")).out[0] ?? "{}"), {
