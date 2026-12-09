@@ -1,0 +1,15 @@
+{
+  "name": "@pinboard/server",
+  "version": "0.1.0",
+  "description": "The board as a JSON HTTP API.",
+  "type": "module",
+  "main": "dist/main.js",
+  "dependencies": { "@pinboard/core": "0.1.0", "express": "5.3.0" },
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/main.js",
+    "dev": "node --conditions=development --import tsx src/main.ts",
+    "test": "node --conditions=development --import tsx --test test/*.test.ts",
+    "typecheck": "tsc -b --noEmit"
+  }
+}

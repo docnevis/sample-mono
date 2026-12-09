@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "doc": "docs/cli.md",
+      "kind": "incomplete",
+      "fact_type": "cli_option",
+      "names": [
+        "column",
+        "file",
+        "help"
+      ],
+      "block": "140835bbcb0466fb",
+      "reason": "The code block is a single example command for `add`, not a list of options. It uses only the flags it needs (-p, -t, --json). --column only applies to `list`, --file is optional, and --help would print the help text instead of adding the card, so adding any of them would make the example wrong or misleading.",
+      "by": "claude-opus-5-5",
+      "date": "2026-12-02"
+    },
+    {
+      "doc": "docs/http-api.md",
+      "kind": "incomplete",
+      "fact_type": "api_route",
+      "names": [
+        "getcards",
+        "getcardsid",
+        "gethealth",
+        "getstats"
+      ],
+      "block": "3fa869ae28adaa54",
+      "reason": "The sentence is meant to list only the routes that change the board. In the code, POST /cards, PATCH /cards/:id, POST /cards/:id/move and DELETE /cards/:id are the only routes that call save. GET /cards, GET /cards/:id, GET /health and GET /stats only read the board. The next sentence, \"Routes that only read the board do not save it.\", already covers them correctly, so the text is right as it is.",
+      "by": "claude-opus-5-5",
+      "date": "2026-12-02"
+    }
+  ]
+}

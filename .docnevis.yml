@@ -1,0 +1,326 @@
+# DocNevis configuration (pages added by `docnevis generate`).
+
+version: 1
+code:
+  branch: main
+  max_file_bytes: null
+docs:
+  repo: .
+  branch: main
+  root: ./
+  extensions:
+  - .md
+  - .mdx
+  - .rst
+  - .adoc
+  - .txt
+  include: []
+llm:
+  providers:
+    claude:
+      type: anthropic
+      base_url: null
+      api_key_env: null
+      executable: null
+      timeout: 600.0
+      threads: null
+      input_tps: null
+      output_tps: null
+      parallel: null
+  route:
+    rules:
+      provider: claude
+      model: claude-opus-5-5
+      effort: high
+      max_tokens: 16000
+      max_input_tokens: null
+    write:
+      provider: claude
+      model: claude-opus-5-5
+      effort: medium
+      max_tokens: 16000
+      max_input_tokens: null
+    read:
+      provider: claude
+      model: claude-haiku-5-5
+      effort: low
+      max_tokens: 16000
+      max_input_tokens: null
+  privacy: allow-remote
+  budget:
+    max_usd_per_run: 2.0
+    max_tokens_per_run: null
+  cache: true
+  retries: 5
+  batch: false
+fact_types:
+  api_route:
+    describe: Each HTTP route registered on the Express app (app.get/post/patch/delete calls), with its
+      method and path.
+    fields:
+    - name
+    - method
+    - path
+    - description
+    look_in:
+    - packages/server/src/app.ts
+    field_help:
+      name: method and path together, e.g. POST /cards/:id/move
+      method: 'HTTP method: GET, POST, PATCH or DELETE'
+      description: what the route does, from its handler
+    formats:
+      method: upper
+  cli_command:
+    describe: Each command in the COMMANDS table of the pinboard CLI, with its usage string and summary.
+    fields:
+    - name
+    - usage
+    - summary
+    look_in:
+    - packages/cli/src/commands.ts
+    field_help:
+      usage: the usage string showing arguments, e.g. add <title...>
+      summary: the one-line description given in the table
+  cli_option:
+    describe: Each command line option the pinboard CLI parses (long and short forms, such as --json,
+      -f, -p, -t, -c), with whether it takes a value; leave out undocumented or internal options.
+    fields:
+    - name
+    - short
+    - value
+    - description
+    look_in:
+    - packages/cli/src/main.ts
+    - packages/cli/src/commands.ts
+    field_help:
+      name: the long option name as typed, e.g. --json
+      short: the one-letter alias as typed, e.g. -f, or empty if none
+      value: the kind of value the option takes, or empty for a switch
+      description: what the option does, from the help text or Options interface
+  env_var:
+    describe: Each environment variable read from process.env (such as PINBOARD_FILE, PINBOARD_PORT, PINBOARD_HOST),
+      with its default and the package that reads it.
+    fields:
+    - name
+    - default
+    - used_by
+    - description
+    look_in:
+    - packages/core/src/storage.ts
+    - packages/server/src/config.ts
+    field_help:
+      default: the value used when the variable is not set
+      used_by: 'which package reads it: core, cli or server'
+  board_limit:
+    describe: Each exported limit constant that users run into, such as the longest card title, the per-column
+      card limits and the largest request body, with its value.
+    fields:
+    - name
+    - value
+    - description
+    look_in:
+    - packages/core/src/board.ts
+    - packages/server/src/app.ts
+    field_help:
+      value: 'the limit as set in code, e.g. 120 or doing: 3'
+      description: what the limit restricts
+  board_value:
+    describe: 'Each allowed value of the board''s enumerated types: the columns (Column, COLUMNS) and
+      the card priorities (Priority).'
+    fields:
+    - name
+    - kind
+    look_in:
+    - packages/core/src/types.ts
+    - packages/core/src/board.ts
+    field_help:
+      kind: column or priority
+  api_error:
+    describe: Each error class extending PinboardError, with the HTTP status it maps to and when it is
+      raised.
+    fields:
+    - name
+    - status
+    - description
+    look_in:
+    - packages/core/src/errors.ts
+    field_help:
+      status: the HTTP status code the error maps to, e.g. 404
+      description: when the board raises it
+  npm_script:
+    describe: Each script in the scripts block of the root package.json and of each workspace package's
+      package.json, with the command it runs.
+    fields:
+    - name
+    - command
+    look_in:
+    - package.json
+    - packages/*/package.json
+    field_help:
+      command: the shell command the script runs
+    scope: package
+mappings:
+- docs: docs/cli.md
+  facts:
+  - cli_command
+  - cli_option
+  - board_value
+  managed:
+  - id: cli-cli-command
+    template: table
+    fact_type: cli_command
+    columns:
+    - header: Command
+      value: '`{{ name }}`'
+    - header: Usage
+      value: '{{ fields.usage }}'
+    - header: Summary
+      value: '{{ fields.summary }}'
+    item: '`{{ name }}`'
+    root: null
+    fence: null
+    order: name
+  - id: cli-cli-option
+    template: table
+    fact_type: cli_option
+    columns:
+    - header: Option
+      value: '`{{ name }}`'
+    - header: Short
+      value: '{{ fields.short }}'
+    - header: Value
+      value: '{{ fields.value }}'
+    - header: Description
+      value: '{{ fields.description }}'
+    item: '`{{ name }}`'
+    root: null
+    fence: null
+    order: name
+  display_names: {}
+- docs: docs/http-api.md
+  facts:
+  - api_route
+  - api_error
+  - env_var
+  - board_value
+  managed:
+  - id: http-api-api-route
+    template: table
+    fact_type: api_route
+    columns:
+    - header: Method
+      value: '{{ fields.method }}'
+    - header: Path
+      value: '{{ fields.path }}'
+    - header: Description
+      value: '{{ fields.description }}'
+    item: '`{{ name }}`'
+    root: null
+    fence: null
+    order: name
+  - id: http-api-api-error
+    template: table
+    fact_type: api_error
+    columns:
+    - header: Error
+      value: '`{{ name }}`'
+    - header: Status
+      value: '{{ fields.status }}'
+    - header: When
+      value: '{{ fields.description }}'
+    item: '`{{ name }}`'
+    root: null
+    fence: null
+    order: name
+  display_names: {}
+- docs: docs/board.md
+  facts:
+  - board_value
+  - board_limit
+  managed:
+  - id: board-board-value
+    template: table
+    fact_type: board_value
+    columns:
+    - header: Value
+      value: '`{{ name }}`'
+    - header: Kind
+      value: '{{ fields.kind }}'
+    item: '`{{ name }}`'
+    root: null
+    fence: null
+    order: name
+  - id: board-board-limit
+    template: table
+    fact_type: board_limit
+    columns:
+    - header: Limit
+      value: '`{{ name }}`'
+    - header: Value
+      value: '{{ fields.value }}'
+    - header: Description
+      value: '{{ fields.description }}'
+    item: '`{{ name }}`'
+    root: null
+    fence: null
+    order: name
+  display_names: {}
+- docs: docs/configuration.md
+  facts:
+  - env_var
+  managed:
+  - id: configuration-env-var
+    template: table
+    fact_type: env_var
+    columns:
+    - header: Variable
+      value: '`{{ name }}`'
+    - header: Default
+      value: '{{ fields.default }}'
+    - header: Used by
+      value: '{{ fields.used_by }}'
+    - header: Description
+      value: '{{ fields.description }}'
+    item: '`{{ name }}`'
+    root: null
+    fence: null
+    order: name
+  display_names: {}
+- docs: docs/contributing.md
+  facts:
+  - npm_script
+  managed:
+  - id: contributing-npm-script
+    template: table
+    fact_type: npm_script
+    columns:
+    - header: Script
+      value: '`{{ name }}`'
+    - header: Command
+      value: '{{ fields.command }}'
+    item: '`{{ name }}`'
+    root: null
+    fence: null
+    order: name
+  display_names: {}
+recipes:
+  enabled: true
+  verify_changed: true
+ai_docs:
+  out: ai-docs/
+  agents_md: true
+  claude_md: true
+  llms_txt: true
+  llms_full: true
+  cards:
+    enabled: true
+    model: claude-haiku-5-5
+    provider: null
+    effort: null
+    per: module
+    max_tokens: 1500
+    max_module_files: 12
+delivery:
+  labels:
+  - documentation
+  - docnevis
